@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELLA × 바통비치 · 콘텐츠 기획안</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #87CEEB;
+  --sky-deep: #5BAAD4;
+  --sky-pale: #EAF6FD;
+  --sky-soft: #C8E9F7;
+  --white: #FDFCFA;
+  --cream: #F5F0E8;
+  --dark: #1C2329;
+  --ink: #2E3A42;
+  --muted: #7A8E97;
+  --sand: #E2D9CC;
+  --warm: #C4956A;
+  --gold: #B8953A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--dark);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0 2rem;
+}
+
+.hero-waves {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 60%, rgba(135,206,235,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 80% 30%, rgba(91,170,212,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 50% 90%, rgba(135,206,235,0.08) 0%, transparent 50%);
+}
+
+/* animated wave lines */
+.wave-line {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(135,206,235,0.08);
+  animation: pulse 8s ease-in-out infinite;
+}
+.wave-line:nth-child(1) { width: 400px; height: 400px; top: -100px; right: -80px; animation-delay: 0s; }
+.wave-line:nth-child(2) { width: 600px; height: 600px; top: -200px; right: -200px; animation-delay: 2s; }
+.wave-line:nth-child(3) { width: 800px; height: 800px; top: -300px; right: -320px; animation-delay: 4s; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 960px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 6rem 0 3rem;
+}
+
+.hero-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.25em;
+  color: var(--sky);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-kicker::after {
+  content: '';
+  flex: 1; max-width: 60px; height: 1px;
+  background: var(--sky-deep); opacity: 0.5;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--sky);
+}
+.hero-title .thin { font-weight: 300; color: rgba(253,252,250,0.5); }
+
+.hero-desc {
+  font-size: 15px; font-weight: 300;
+  color: rgba(253,252,250,0.5);
+  margin-bottom: 3rem;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-tags {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.hero-tag {
+  border: 1px solid rgba(135,206,235,0.3);
+  color: var(--sky-soft);
+  font-size: 11px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.hero-nav {
+  position: relative; z-index: 2;
+  max-width: 960px; margin: 0 auto; width: 100%;
+  display: flex; gap: 0;
+  border-top: 1px solid rgba(135,206,235,0.15);
+  padding: 2rem 0;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 0 1.5rem 0 0;
+  border-right: 1px solid rgba(135,206,235,0.1);
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.nav-item:last-child { border-right: none; padding-right: 0; }
+.nav-item:hover { opacity: 0.7; }
+
+.nav-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--sky); letter-spacing: 0.2em;
+}
+.nav-type {
+  font-size: 10px; color: rgba(253,252,250,0.35);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+}
+.nav-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; color: var(--white); font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ─── SECTION WRAPPER ─── */
+.content-section {
+  max-width: 960px; margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.section-marker {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 2.5rem;
+}
+
+.marker-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-style: italic; font-weight: 300;
+  color: var(--sky-soft);
+  line-height: 1;
+}
+
+.marker-text { display: flex; flex-direction: column; gap: 2px; }
+
+.marker-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  color: var(--sky-deep);
+  text-transform: uppercase;
+}
+
+.marker-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 400; color: var(--dark);
+  line-height: 1.2;
+}
+.marker-title em { font-style: italic; color: var(--sky-deep); }
+
+/* ─── CONTENT LAYOUT ─── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--sand);
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.content-grid.thirds {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cell {
+  background: var(--white);
+  padding: 1.5rem;
+}
+
+.cell-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  color: var(--sky-deep);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.cell-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 500;
+  color: var(--dark); margin-bottom: 0.75rem;
+}
+
+.cell-body {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.7; font-weight: 300;
+}
+
+/* ─── SCRIPT BLOCK ─── */
+.script-block {
+  background: var(--dark);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.script-header {
+  display: flex; align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(135,206,235,0.1);
+  gap: 10px;
+}
+
+.script-icon {
+  width: 28px; height: 28px;
+  background: rgba(135,206,235,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+
+.script-header-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--sky);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.script-body { padding: 0; }
+
+.script-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.script-row:last-child { border-bottom: none; }
+
+.script-time {
+  padding: 1rem 1rem 1rem 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: rgba(135,206,235,0.5);
+  letter-spacing: 0.05em;
+  border-right: 1px solid rgba(135,206,235,0.08);
+  display: flex; align-items: flex-start;
+}
+
+.script-content {
+  padding: 1rem 1.5rem;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.script-action {
+  font-size: 12px; font-weight: 500;
+  color: rgba(253,252,250,0.7);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.script-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 300;
+  color: var(--white);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.script-note {
+  font-size: 11px; color: rgba(135,206,235,0.5);
+  line-height: 1.5;
+}
+
+/* ─── SHOT LIST ─── */
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.shot-card {
+  background: var(--sky-pale);
+  border: 1px solid var(--sky-soft);
+  border-radius: 4px;
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.shot-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--sky-deep);
+  letter-spacing: 0.15em;
+}
+
+.shot-title {
+  font-size: 13px; font-weight: 500;
+  color: var(--dark); line-height: 1.3;
+}
+
+.shot-desc {
+  font-size: 11px; color: var(--muted); line-height: 1.5;
+}
+
+.shot-gear {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--sky-deep);
+  margin-top: 4px;
+}
+
+/* ─── CAPTION BLOCK ─── */
+.caption-block {
+  background: var(--cream);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 4px 4px 0;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.caption-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  color: var(--sky-deep); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.caption-text {
+  font-size: 14px; line-height: 1.8;
+  color: var(--ink); font-weight: 300;
+}
+
+.caption-text strong { font-weight: 500; color: var(--dark); }
+
+/* ─── HASHTAG BLOCK ─── */
+.hashtag-wrap {
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hashtag-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  color: var(--muted); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hashtags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+
+.hashtag {
+  font-size: 12px; font-family: 'DM Mono', monospace;
+  padding: 4px 10px; border-radius: 100px;
+  letter-spacing: 0.03em;
+}
+.ht-primary { background: var(--sky-pale); color: var(--sky-deep); border: 1px solid var(--sky-soft); }
+.ht-secondary { background: var(--cream); color: var(--muted); border: 1px solid var(--sand); }
+
+/* ─── VISUAL TIP ─── */
+.visual-tip {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: linear-gradient(135deg, rgba(135,206,235,0.08) 0%, rgba(91,170,212,0.05) 100%);
+  border: 1px solid rgba(135,206,235,0.2);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tip-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: var(--sky);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+
+.tip-content { display: flex; flex-direction: column; gap: 4px; }
+
+.tip-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  color: var(--sky-deep);
+}
+
+.tip-text {
+  font-size: 13px; color: var(--ink);
+  line-height: 1.6; font-weight: 300;
+}
+
+/* ─── DIVIDER ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sand) 20%, var(--sand) 80%, transparent);
+  margin: 0 2rem;
+}
+
+/* ─── INFO TABLE ─── */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 13px;
+}
+.info-table th {
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.18em;
+  color: var(--muted);
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--sand);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.info-table td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-bottom: 1px solid rgba(226,217,204,0.5);
+  color: var(--ink);
+  vertical-align: top;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.info-table td:first-child {
+  font-weight: 500; color: var(--dark);
+  width: 140px;
+}
+.info-table tr:last-child td { border-bottom: none; }
+
+/* ─── BLOG BODY ─── */
+.blog-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--ink); line-height: 1.85;
+  margin-bottom: 1.5rem;
+}
+
+.blog-body h3 {
+  font-size: 1.1rem; font-weight: 500;
+  color: var(--dark); margin: 1.5rem 0 0.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px; letter-spacing: 0.05em;
+}
+
+.blog-body strong { color: var(--dark); font-weight: 500; }
+
+/* ─── VLOG OUTLINE ─── */
+.vlog-timeline { display: flex; flex-direction: column; gap: 0; }
+
+.vlog-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--sand);
+}
+.vlog-item:last-child { border-bottom: none; }
+
+.vlog-tc {
+  padding: 1.25rem 1rem 1.25rem 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--sky-deep);
+  letter-spacing: 0.05em;
+  border-right: 2px solid var(--sky-pale);
+  display: flex; align-items: flex-start;
+}
+
+.vlog-body {
+  padding: 1.25rem 0 1.25rem 1.25rem;
+  display: flex; flex-direction: column; gap: 5px;
+}
+
+.vlog-scene {
+  font-size: 14px; font-weight: 500;
+  color: var(--dark);
+}
+
+.vlog-desc {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.6; font-weight: 300;
+}
+
+.vlog-script {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-style: italic;
+  color: var(--sky-deep); line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: var(--dark);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-style: italic; font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--sky);
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+
+.footer-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: rgba(255,255,255,0.15);
+  letter-spacing: 0.15em;
+  line-height: 2;
+}
+
+/* ─── ANIMATIONS ─── */
+.fade-in {
+  opacity: 0; transform: translateY(16px);
+  animation: fadeIn 0.6s ease forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.05s; }
+.fade-in:nth-child(2) { animation-delay: 0.12s; }
+.fade-in:nth-child(3) { animation-delay: 0.19s; }
+.fade-in:nth-child(4) { animation-delay: 0.26s; }
+.fade-in:nth-child(5) { animation-delay: 0.33s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .content-grid.thirds { grid-template-columns: 1fr; }
+  .script-row { grid-template-columns: 70px 1fr; }
+  .vlog-item { grid-template-columns: 70px 1fr; }
+  .hero-nav { flex-direction: column; }
+  .nav-item { border-right: none; border-bottom: 1px solid rgba(135,206,235,0.1); padding: 0 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-waves">
+    <div class="wave-line"></div>
+    <div class="wave-line"></div>
+    <div class="wave-line"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-kicker">Bella Lee · 콘텐츠 기획안 · 바통비치 2026</div>
+    <h1 class="hero-title">
+      <span class="thin">바통비치에서</span><br>
+      <em>기록한다</em>
+    </h1>
+    <p class="hero-desc">디지털 노마드 작가 Bella의 푸켓 워케이션 — 3종 콘텐츠 풀 기획안. 스크립트 · 촬영 컷 · 해시태그 전략 포함.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Reels / Shorts</span>
+      <span class="hero-tag">Blog / SNS</span>
+      <span class="hero-tag">Vlog</span>
+      <span class="hero-tag">산토리니 블루 #87CEEB</span>
+    </div>
+  </div>
+
+  <nav class="hero-nav">
+    <a class="nav-item" href="#content1">
+      <span class="nav-num">01</span>
+      <span class="nav-type">Reels / Shorts</span>
+      <span class="nav-title">워케이션 현실</span>
+    </a>
+    <a class="nav-item" href="#content2">
+      <span class="nav-num">02</span>
+      <span class="nav-type">Blog / SNS</span>
+      <span class="nav-title">여성 안전 가이드</span>
+    </a>
+    <a class="nav-item" href="#content3">
+      <span class="nav-num">03</span>
+      <span class="nav-type">Vlog</span>
+      <span class="nav-title">서핑 도전기</span>
+    </a>
+  </nav>
+</section>
+
+
+<!-- ════════════════ CONTENT 01 ════════════════ -->
+<section class="content-section" id="content1">
+
+  <div class="section-marker fade-in">
+    <div class="marker-num">01</div>
+    <div class="marker-text">
+      <span class="marker-type">Reels / Shorts · 60–90초</span>
+      <h2 class="marker-title">디지털 노마드의 <em>푸켓 워케이션</em> 현실</h2>
+    </div>
+  </div>
+
+  <!-- 기획 요약 -->
+  <div class="content-grid fade-in">
+    <div class="grid-cell">
+      <div class="cell-label">핵심 컨셉</div>
+      <div class="cell-title">현실적인 워케이션, 광고 아닌 경험</div>
+      <div class="cell-body">바통비치 코워킹 스페이스를 "추천"하는 척 않고, 실제로 일하는 Bella의 하루를 보여준다. 시청자가 "나도 할 수 있겠다"는 감각을 갖게 하는 게 목표.</div>
+    </div>
+    <div class="grid-cell">
+      <div class="cell-label">타겟 시청자</div>
+      <div class="cell-title">워케이션 고려 중인 30–45세 여성</div>
+      <div class="cell-body">"디지털 노마드 해보고 싶은데 현실적으로 가능한가?" 묻는 사람. 화려한 라이프스타일보다 실제 비용·환경·루틴에 관심 많음.</div>
+    </div>
+  </div>
+
+  <!-- 스크립트 -->
+  <div class="script-block fade-in">
+    <div class="script-header">
+      <div class="script-icon">🎬</div>
+      <span class="script-header-text">Full Script · 시간코드 포함</span>
+    </div>
+    <div class="script-body">
+      <div class="script-row">
+        <div class="script-time">00:00–05</div>
+        <div class="script-content">
+          <span class="script-action">훅 / 카메라 직접 응시 · 바다 배경</span>
+          <span class="script-line">"푸켓에서 일한다고 하면 다들 '거기서 일이 돼요?' 라고 물어요. 오늘 하루 같이 보실래요?"</span>
+          <span class="script-note">▶ 첫 2초에 바통비치 바다 컷 + Bella 얼굴 컷 교차 편집. 궁금증 유발로 시작.</span>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-time">00:05–20</div>
+        <div class="script-content">
+          <span class="script-action">아침 루틴 몽타주</span>
+          <span class="script-line">"아침 7시. 숙소에서 도보 8분 거리에 있는 코워킹 카페로 갑니다. 에어컨 있고, 와이파이 실측 40Mbps. 아메리카노 한 잔에 80바트, 우리 돈 3천 원이에요."</span>
+          <span class="script-note">▶ 워킹샷 Osmo3 · 카페 간판 클로즈업 · 스피드테스트 앱 화면 · 영수증 클로즈업 순서로.</span>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-time">00:20–40</div>
+        <div class="script-content">
+          <span class="script-action">코워킹 스페이스 3곳 비교 (타임랩스 + 컷)</span>
+          <span class="script-line">"바통비치 추천 스팟 세 곳이에요. 첫째는 조용한 집중형, 둘째는 네트워킹 분위기, 셋째는 바다 뷰가 있는 루프탑. 저는 오전엔 첫 번째, 오후엔 세 번째로 이동해요."</span>
+          <span class="script-note">▶ 각 공간 5초 컷 · 와이파이 속도 / 좌석 수 / 음료 가격 자막 오버레이. 산토리니 블루 배경 자막 카드.</span>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-time">00:40–55</div>
+        <div class="script-content">
+          <span class="script-action">점심 루틴 + 실비 공개</span>
+          <span class="script-line">"점심은 코워킹 옆 로컬 식당. 팟가파오 덮밥 한 그릇에 60바트. 하루 식비 합산하면 보통 200–250바트예요. 한국 카페 한 번 가는 돈이에요."</span>
+          <span class="script-note">▶ 음식 클로즈업 · 가격판 컷 · 영수증 손으로 들고 카메라 향해.</span>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-time">00:55–75</div>
+        <div class="script-content">
+          <span class="script-action">마무리 + 콜투액션</span>
+          <span class="script-line">"물론 인터넷이 갑자기 끊길 때도 있고, 오후엔 스콜도 와요. 근데 창밖에 바다가 보이는 데서 일하는 게 이렇게 다른 기분인지 몰랐어요. 코워킹 스팟 상세 정보는 블로그에 올려뒀으니 링크 프로필에서요."</span>
+          <span class="script-note">▶ 루프탑 카페에서 바다 배경 중간샷. 마지막 컷 — 노트북 덮고 바다 보는 뒷모습 5초.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 촬영 컷 리스트 -->
+  <div class="cell-label fade-in" style="margin-bottom:0.75rem;">촬영 컷 리스트</div>
+  <div class="shot-grid fade-in">
+    <div class="shot-card">
+      <div class="shot-num">SHOT 01</div>
+      <div class="shot-title">바통비치 워킹샷</div>
+      <div class="shot-desc">숙소→카페 이동, 아침 자연광 활용</div>
+      <div class="shot-gear">Osmo3 · 셀카모드</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 02</div>
+      <div class="shot-title">스피드테스트 화면</div>
+      <div class="shot-desc">카페별 와이파이 실측. 수치 자막 오버레이</div>
+      <div class="shot-gear">스마트폰 화면녹화</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 03</div>
+      <div class="shot-title">작업 B롤</div>
+      <div class="shot-desc">노트북 손+키보드 로우앵글. 창밖 야자수 아웃포커스</div>
+      <div class="shot-gear">삼각대 · 로우앵글</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 04</div>
+      <div class="shot-title">썸네일 컷</div>
+      <div class="shot-desc">루프탑 카페 · 바다뷰 배경 · 노트북+커피 · 카메라 곁눈질</div>
+      <div class="shot-gear">삼각대 · 오전 9시 전</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 05</div>
+      <div class="shot-title">영수증 클로즈업</div>
+      <div class="shot-desc">음료·식사 3종. 손으로 들고 카메라 향해</div>
+      <div class="shot-gear">Osmo3</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 06</div>
+      <div class="shot-title">엔딩 뒷모습</div>
+      <div class="shot-desc">노트북 덮고 바다 응시. 5초 롱컷</div>
+      <div class="shot-gear">삼각대 · 선셋 전</div>
+    </div>
+  </div>
+
+  <!-- 자막 텍스트 카드 -->
+  <div class="visual-tip fade-in">
+    <div class="tip-icon">🎨</div>
+    <div class="tip-content">
+      <div class="tip-label">산토리니 블루 시각 연출 팁</div>
+      <div class="tip-text">자막 배경 컬러를 <strong>#87CEEB</strong> 60% 불투명도로 설정. 텍스트는 흰색 · 폰트 Outfit Bold. 코워킹 스팟 이름/가격 정보는 파란 알약형 뱃지(pill badge)로 통일. 편집 시 LUT는 따뜻한 필름톤 + 하늘빛 강조 프리셋 사용.</div>
+    </div>
+  </div>
+
+  <div class="hashtag-wrap fade-in">
+    <div class="hashtag-label">해시태그 전략</div>
+    <div class="hashtags">
+      <span class="hashtag ht-primary">#디지털노마드</span>
+      <span class="hashtag ht-primary">#워케이션</span>
+      <span class="hashtag ht-primary">#푸켓워케이션</span>
+      <span class="hashtag ht-primary">#바통비치</span>
+      <span class="hashtag ht-primary">#코워킹스페이스</span>
+      <span class="hashtag ht-secondary">#태국여행</span>
+      <span class="hashtag ht-secondary">#혼자여행</span>
+      <span class="hashtag ht-secondary">#7급퇴사세계여행</span>
+      <span class="hashtag ht-secondary">#bellaleeon</span>
+      <span class="hashtag ht-secondary">#여성노마드</span>
+      <span class="hashtag ht-secondary">#phuket</span>
+      <span class="hashtag ht-secondary">#workation</span>
+      <span class="hashtag ht-secondary">#digitalnomad</span>
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ════════════════ CONTENT 02 ════════════════ -->
+<section class="content-section" id="content2">
+
+  <div class="section-marker fade-in">
+    <div class="marker-num">02</div>
+    <div class="marker-text">
+      <span class="marker-type">Blog / SNS · 롱폼</span>
+      <h2 class="marker-title">혼자 푸켓 여행하는 <em>여성을 위한</em><br>안전 이동 & 맛집 가이드</h2>
+    </div>
+  </div>
+
+  <!-- 구조 요약 -->
+  <div class="content-grid fade-in">
+    <div class="grid-cell">
+      <div class="cell-label">포스팅 구조</div>
+      <div class="cell-title">신뢰 → 정보 → 공감 순서</div>
+      <div class="cell-body">"나도 처음엔 무서웠어요"로 시작해 공감대 형성 → 구체적 수치와 팁으로 신뢰 쌓기 → "막상 해보면 괜찮아요"로 용기 주기.</div>
+    </div>
+    <div class="grid-cell">
+      <div class="cell-label">핵심 정보</div>
+      <div class="cell-title">Grab + 스마트버스 + 정찰제 맛집</div>
+      <div class="cell-body">비용·경로·주의사항을 표 형태로 구조화. 시각적으로 스캔하기 쉽게. SNS 캐러셀 최적화 가능.</div>
+    </div>
+  </div>
+
+  <!-- 블로그 본문 -->
+  <div class="caption-block fade-in">
+    <div class="caption-label">블로그 / 카드뉴스 본문</div>
+    <div class="blog-body">
+      <h3>🔵 들어가며</h3>
+      "혼자 푸켓 간다고 했을 때 주변에서 가장 많이 들은 말이 뭔지 아세요? <strong>'거기 바가지 심하지 않아?'</strong> 였어요. 사실 맞는 말이에요. 준비 없이 가면 그래요. 근데 조금만 알고 가면, 오히려 혼자라서 더 편한 여행지가 되거든요."
+
+      <h3>🚗 이동 1. Grab (그랩) — 혼여 필수 앱</h3>
+      그랩은 동남아 카카오택시예요. 출발 전에 요금이 확정되기 때문에 흥정도, 바가지도 없어요. 앱 설치 → 한국 카드 등록 → 출발지·목적지 입력하면 끝. 바통비치 내 이동은 보통 <strong>50–80바트(2,000–3,000원)</strong>, 공항까지는 <strong>300–400바트</strong> 정도예요.
+
+      <h3>🚌 이동 2. 스마트버스 — 로컬 감성 + 초저렴</h3>
+      푸켓 스마트버스는 공항에서 바통까지 운행해요. 요금은 <strong>편도 170바트(약 6,500원)</strong>. 그랩보다 1/3 가격이에요. 시간이 여유 있는 날, 혼자만의 로컬 감성 느끼고 싶을 때 추천해요. 구글맵에서 'Smart Bus Phuket'으로 검색하면 실시간 위치 확인 가능.
+
+      <h3>🍜 정찰제 맛집 — 바통비치 3곳</h3>
+      가격판이 명확하게 붙어있고, 카드 결제 되는 곳만 골랐어요. 흥정 없이 먹을 수 있어서 혼자 가기 편해요.
+    </div>
+  </div>
+
+  <!-- 정보 테이블 -->
+  <div class="fade-in">
+    <div class="cell-label" style="margin-bottom:0.75rem;">이동 수단 비교표</div>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>수단</th>
+          <th>요금 범위</th>
+          <th>장점</th>
+          <th>주의사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Grab 택시</td>
+          <td>50–400바트</td>
+          <td>사전 요금 확정, 안전, 24시간</td>
+          <td>저녁 피크타임 할증 있음</td>
+        </tr>
+        <tr>
+          <td>스마트버스</td>
+          <td>170바트(공항↔바통)</td>
+          <td>초저렴, 에어컨 있음</td>
+          <td>배차 간격 40–60분</td>
+        </tr>
+        <tr>
+          <td>뚝뚝</td>
+          <td>흥정제 200–500바트</td>
+          <td>짧은 거리 빠름, 개방감</td>
+          <td>반드시 탑승 전 가격 합의</td>
+        </tr>
+        <tr>
+          <td>오토바이 택시</td>
+          <td>50–100바트</td>
+          <td>막히는 골목 빠름</td>
+          <td>혼자 야간 이용 비추</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fade-in">
+    <div class="cell-label" style="margin-bottom:0.75rem;">바통비치 정찰제 맛집</div>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>식당명</th>
+          <th>대표 메뉴 / 가격</th>
+          <th>특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>로컬 팟타이 포장마차</td>
+          <td>팟타이 60바트</td>
+          <td>가격표 명확, 카드 미지원 → 소액 현금 필요</td>
+        </tr>
+        <tr>
+          <td>카오만까이 로컬</td>
+          <td>치킨라이스 50바트</td>
+          <td>아침 7시부터 오픈, 혼밥 편한 좌석</td>
+        </tr>
+        <tr>
+          <td>씨푸드 레스토랑 (정찰제)</td>
+          <td>생선구이 200–350바트</td>
+          <td>메뉴판에 가격 명시, 카드 결제 가능</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 안전 팁 -->
+  <div class="content-grid thirds fade-in">
+    <div class="grid-cell">
+      <div class="cell-label">야간 이동 팁</div>
+      <div class="cell-body">밤 10시 이후엔 반드시 Grab. 목적지 공유 기능으로 지인에게 실시간 위치 전송 추천. 숙소 주소는 태국어로 저장해두기.</div>
+    </div>
+    <div class="grid-cell">
+      <div class="cell-label">바가지 예방</div>
+      <div class="cell-body">탑승 전 그랩 앱 요금 화면 캡처. 뚝뚝은 목적지·가격 태국어로 메모해서 보여주면 흥정이 훨씬 쉬워요.</div>
+    </div>
+    <div class="grid-cell">
+      <div class="cell-label">긴급 연락처</div>
+      <div class="cell-body">태국 관광경찰 1155 저장 필수. 영어 통화 가능. 숙소 프론트 번호도 입실 즉시 저장하는 습관.</div>
+    </div>
+  </div>
+
+  <!-- 시각 연출 -->
+  <div class="visual-tip fade-in">
+    <div class="tip-icon">🎨</div>
+    <div class="tip-content">
+      <div class="tip-label">카드뉴스 · 캐러셀 시각 연출</div>
+      <div class="tip-text">표지 배경 <strong>#87CEEB</strong> + 흰 텍스트. 각 슬라이드는 흰 배경 + <strong>#87CEEB</strong> 포인트 라인. 이동수단 아이콘은 라인 스타일로 통일. 숫자(금액) 강조는 Cormorant 이탤릭 대형 폰트로. 마지막 슬라이드는 바통비치 사진 + "저장해두세요 🔖" 문구.</div>
+    </div>
+  </div>
+
+  <!-- SNS 캡션 -->
+  <div class="caption-block fade-in">
+    <div class="caption-label">인스타그램 캡션</div>
+    <div class="caption-text">
+      혼자 푸켓 여행, 무섭지 않아요. 아는 만큼 편해져요. 🌊<br><br>
+      <strong>Grab 앱 하나면</strong> 야간도 안전하고, <strong>스마트버스로는</strong> 공항에서 170바트에 이동 가능해요. 오늘 슬라이드에 바통비치 정찰제 맛집 3곳이랑 이동수단 비용표 정리해뒀어요.<br><br>
+      저장해두고 여행 전에 한 번 더 보세요 🔖<br><br>
+      궁금한 점은 댓글로 물어보세요. 아는 만큼 다 답해드릴게요 😊
+    </div>
+  </div>
+
+  <div class="hashtag-wrap fade-in">
+    <div class="hashtag-label">해시태그 전략</div>
+    <div class="hashtags">
+      <span class="hashtag ht-primary">#여성혼자여행</span>
+      <span class="hashtag ht-primary">#푸켓여행</span>
+      <span class="hashtag ht-primary">#바통비치</span>
+      <span class="hashtag ht-primary">#그랩사용법</span>
+      <span class="hashtag ht-primary">#태국안전여행</span>
+      <span class="hashtag ht-secondary">#혼자여행</span>
+      <span class="hashtag ht-secondary">#푸켓맛집</span>
+      <span class="hashtag ht-secondary">#태국여행팁</span>
+      <span class="hashtag ht-secondary">#7급퇴사세계여행</span>
+      <span class="hashtag ht-secondary">#bellaleeon</span>
+      <span class="hashtag ht-secondary">#phuketstyle</span>
+      <span class="hashtag ht-secondary">#solofemaletravel</span>
+      <span class="hashtag ht-secondary">#grabthailand</span>
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ════════════════ CONTENT 03 ════════════════ -->
+<section class="content-section" id="content3">
+
+  <div class="section-marker fade-in">
+    <div class="marker-num">03</div>
+    <div class="marker-text">
+      <span class="marker-type">Vlog · 10–15분</span>
+      <h2 class="marker-title">40대 노마드 작가의<br><em>서핑 도전기</em></h2>
+    </div>
+  </div>
+
+  <!-- 기획 요약 -->
+  <div class="content-grid fade-in">
+    <div class="grid-cell">
+      <div class="cell-label">핵심 감정선</div>
+      <div class="cell-title">설렘 → 두려움 → 첫 성공 → 감동</div>
+      <div class="cell-body">전직 공무원이 40대에 처음 서핑보드에 올라서는 장면. 실패 컷을 편집으로 자르지 않고 살린다. "완벽하지 않아도 도전할 수 있다"는 메시지가 브랜드 가치와 일치.</div>
+    </div>
+    <div class="grid-cell">
+      <div class="cell-label">비용 정보 (2026 기준)</div>
+      <div class="cell-title">서핑 강습 비용 공개</div>
+      <div class="cell-body">바통비치 서핑 강습 1회 2시간 기준 <strong>약 1,200–1,500바트(46,000–58,000원)</strong>. 보드+웻슈트 포함. 사진 촬영 서비스 추가 시 200–300바트. EP.03 비용편 연계 활용 가능.</div>
+    </div>
+  </div>
+
+  <!-- Vlog 타임라인 -->
+  <div class="cell-label fade-in" style="margin-bottom:0.75rem;">Vlog 아웃라인 · 씬별 스크립트</div>
+  <div class="vlog-timeline fade-in">
+
+    <div class="vlog-item">
+      <div class="vlog-tc">00:00<br>–00:30</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">훅 — 서핑 실패 컷 먼저</div>
+        <div class="vlog-desc">넘어지는 장면 2–3개 빠르게 편집. 웃음 유발. 그 다음 타이틀 카드.</div>
+        <div class="vlog-script">"보시다시피 저 처음이었어요. 근데 이게 왜 이렇게 재밌는지."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">00:30<br>–02:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">강습 신청 전날 밤 — 설레고 걱정되는 감정</div>
+        <div class="vlog-desc">숙소에서 카메라 직접 응시. 짐 챙기는 B롤.</div>
+        <div class="vlog-script">"내일 서핑 강습 신청했어요. 사실 수영을 잘 못해서요. 40대에 서핑이 말이 되나 싶기도 하고. 그래도 바통비치 왔으니까, 해봐야죠."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">02:00<br>–04:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">아침 — 강습 장소 이동 + 강사 소개</div>
+        <div class="vlog-desc">해변 워킹샷 · 강사 얼굴 컷(동의 받고) · 보드 장비 클로즈업.</div>
+        <div class="vlog-script">"강사님한테 처음이라고 했더니 '노 프라블럼' 하시더라고요. 저 진짜 배울 수 있을까요."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">04:00<br>–07:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">강습 전 육상 연습 + 실제 입수</div>
+        <div class="vlog-desc">모래 위 패들 연습 · 입수 첫 도전 · 넘어지는 컷 (편집 안 자름).</div>
+        <div class="vlog-script">"모래 위에서 연습할 땐 됐는데, 물에 들어가니까 완전 다른 얘기예요. 첫 다섯 번은 다 넘어졌어요. 강사님 표정이 살짝 걱정되더라고요."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">07:00<br>–10:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">첫 성공 순간 — 핵심 클라이맥스</div>
+        <div class="vlog-desc">슬로모션 필수. 보드 위에 서는 순간 3–5초. 감정 클로즈업 컷.</div>
+        <div class="vlog-script">"열 번째쯤 됐을 때예요. 갑자기 균형이 잡히는 게 느껴지는데, 그 2초가 진짜... 말로 표현이 안 돼요. 다 잊어버리는 기분이었어요."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">10:00<br>–12:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">강습 후 해변에서 마무리 + 비용 공개</div>
+        <div class="vlog-desc">젖은 채로 카메라 응시. 해변 배경. 영수증 클로즈업.</div>
+        <div class="vlog-script">"2시간 강습에 1,200바트였어요. 보드, 레슨, 사진까지 포함이에요. 한국에서 폼롤러 한 번 사는 돈이에요. 근데 그 돈으로 이걸 얻었어요."</div>
+      </div>
+    </div>
+
+    <div class="vlog-item">
+      <div class="vlog-tc">12:00<br>–15:00</div>
+      <div class="vlog-body">
+        <div class="vlog-scene">엔딩 — 해가 지는 바통비치 + 아웃트로</div>
+        <div class="vlog-desc">선셋 타임랩스 · Bella 뒷모습 · 카메라 향해 마무리.</div>
+        <div class="vlog-script">"40대에 처음 서핑했어요. 완벽하지 않았지만 2초는 섰어요. 내일 또 할 거예요. 바통비치에 오시면 꼭 한 번 해보세요. 생각보다 겁쟁이여도 됩니다."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 촬영 컷 리스트 -->
+  <div class="cell-label fade-in" style="margin-bottom:0.75rem; margin-top:2rem;">촬영 컷 리스트</div>
+  <div class="shot-grid fade-in">
+    <div class="shot-card">
+      <div class="shot-num">SHOT 01</div>
+      <div class="shot-title">실패 컷 모음</div>
+      <div class="shot-desc">넘어지는 장면 5개 이상 확보. 훅용 편집 소스</div>
+      <div class="shot-gear">강사/현장 스태프에게 촬영 부탁</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 02</div>
+      <div class="shot-title">첫 성공 슬로모션</div>
+      <div class="shot-desc">보드 위에 서는 순간. 120fps 촬영 필수</div>
+      <div class="shot-gear">iPhone 슬로모드 / Osmo3</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 03</div>
+      <div class="shot-title">장비 클로즈업</div>
+      <div class="shot-desc">서핑보드 디테일 · 웻슈트 · 발 클로즈업</div>
+      <div class="shot-gear">Osmo3 매크로</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 04</div>
+      <div class="shot-title">감정 클로즈업</div>
+      <div class="shot-desc">첫 성공 직후 얼굴. 젖은 상태 그대로 찍기</div>
+      <div class="shot-gear">삼각대 or 강사 부탁</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 05</div>
+      <div class="shot-title">영수증 + 비용 공개</div>
+      <div class="shot-desc">강습 영수증 클로즈업 + 손으로 들고 카메라</div>
+      <div class="shot-gear">Osmo3</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-num">SHOT 06</div>
+      <div class="shot-title">선셋 타임랩스</div>
+      <div class="shot-desc">강습 후 바통비치 선셋. 뒷모습 롱컷 포함</div>
+      <div class="shot-gear">삼각대 · DJI 타임랩스</div>
+    </div>
+  </div>
+
+  <!-- 시각 연출 -->
+  <div class="visual-tip fade-in">
+    <div class="tip-icon">🎨</div>
+    <div class="tip-content">
+      <div class="tip-label">산토리니 블루 편집 연출</div>
+      <div class="tip-text">썸네일: 서핑 성공 컷 + 배경 <strong>#87CEEB</strong> 그라디언트 + 텍스트 "40대 첫 서핑 / 나 지금 뭐하는 거지" (흰색 Cormorant 이탤릭). 영상 내 자막 스타일은 흰색 반투명 박스 + 하늘색 강조 컬러 통일. 첫 성공 순간에 짧은 슬로모션 + 바다 파도 소리 페이드인 효과 추천.</div>
+    </div>
+  </div>
+
+  <div class="hashtag-wrap fade-in">
+    <div class="hashtag-label">해시태그 전략</div>
+    <div class="hashtags">
+      <span class="hashtag ht-primary">#40대서핑</span>
+      <span class="hashtag ht-primary">#서핑초보</span>
+      <span class="hashtag ht-primary">#바통비치서핑</span>
+      <span class="hashtag ht-primary">#푸켓서핑</span>
+      <span class="hashtag ht-primary">#도전하는40대</span>
+      <span class="hashtag ht-secondary">#혼자여행</span>
+      <span class="hashtag ht-secondary">#디지털노마드</span>
+      <span class="hashtag ht-secondary">#7급퇴사세계여행</span>
+      <span class="hashtag ht-secondary">#bellaleeon</span>
+      <span class="hashtag ht-secondary">#여행작가</span>
+      <span class="hashtag ht-secondary">#surfingphuket</span>
+      <span class="hashtag ht-secondary">#patongbeach</span>
+      <span class="hashtag ht-secondary">#솔직후기</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="site-footer">
+  <div class="footer-logo">Bella Lee</div>
+  <div class="footer-sub">@bellaleeon · 7급퇴사 세계여행</div>
+  <div class="footer-meta">
+    PHUKET PATONG BEACH · APR 2026<br>
+    콘텐츠 기획안 · 3종 풀세트<br>
+    산토리니 블루 #87CEEB
+  </div>
+</footer>
+
+</body>
+</html>
